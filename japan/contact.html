@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discover Japan – Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root { --red: #d9272e; --dark: #1f1f1f; --light: #f7f7f7; --gray: #4c4c4c; }
+{ box-sizing: border-box; scroll-behavior: smooth; }
+body { margin: 0; font-family: "Poppins", sans-serif; background: var(--light); color: var(--dark); line-height: 1.6; }
+header { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.08); z-index: 10; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; gap: 1rem; }
+nav .logo { font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--red); }
+nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--gray); font-weight: 500; border-bottom: 2px solid transparent; transition: color 0.3s, border-color 0.3s; padding-bottom: 0.2rem; }
+nav a:hover, nav a.active-link { color: var(--red); border-color: var(--red); }
+main { padding: 6rem 5% 3rem; }
+section { background: white; padding: 2.5rem; border-radius: 18px; margin-top: 2rem; box-shadow: 0 15px 35px rgba(0,0,0,0.05); }
+section h2 { margin-top: 0; font-size: 2rem; color: var(--red); }
+form { display: grid; gap: 1rem; margin-top: 1rem; }
+input, textarea { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+.btn { display: inline-block; padding: 0.9rem 2rem; background: var(--red); color: white; border: none; border-radius: 999px; cursor: pointer; font-size: 1rem; transition: transform 0.2s, box-shadow 0.2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(217,39,46,0.3); }
+.success-message { margin-top: 0.5rem; color: var(--red); font-weight: 600; min-height: 1.2em; }
+footer { text-align: center; padding: 1.5rem 5%; background: var(--dark); color: white; margin-top: 3rem; }
+#backToTop { position: fixed; bottom: 20px; right: 20px; background: var(--red); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.5rem; cursor: pointer; box-shadow: 0 10px 25px rgba(217,39,46,0.3); display: none; z-index: 11; }
+@media (max-width: 768px) { nav ul { justify-content: flex-end; } section { padding: 2rem; } }
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">Discover Japan</div>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="overview.html">Overview</a></li>
+<li><a href="culture.html">Culture</a></li>
+<li><a href="language.html">Language</a></li>
+<li><a href="education.html">Education</a></li>
+<li><a href="technology.html">Tech</a></li>
+<li><a href="travel.html">Travel Tips</a></li>
+<li><a href="universities.html">Universities</a></li>
+<li><a class="active-link" href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section>
+<h2>Contact & Stay Connected</h2>
+<p>Want study tips, scholarship updates, or city guides? Send a message and we will share resources to help you plan your Japanese adventure.</p>
+<form id="contactForm">
+<input type="text" placeholder="Your Name" required />
+<input type="email" placeholder="Email Address" required />
+<textarea rows="4" placeholder="Message or question" required></textarea>
+<button class="btn" type="submit">Send Message</button>
+</form>
+<p class="success-message" id="contactSuccess" aria-live="polite"></p>
+</section>
+</main>
+<button id="backToTop" aria-label="Back to top">↑</button>
+<footer>
+<p>© 2025 Discover Japan Study Guide | info@discoverjapan.example</p>
+</footer>
+<script>
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+backToTop.addEventListener('click', () => {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+const contactForm = document.getElementById('contactForm');
+const contactSuccess = document.getElementById('contactSuccess');
+contactForm.addEventListener('submit', event => {
+event.preventDefault();
+if (contactForm.checkValidity()) {
+contactSuccess.textContent = "Thank you! We'll get back to you soon.";
+contactForm.reset();
+setTimeout(() => {
+contactSuccess.textContent = '';
+}, 5000);
+}
+});
+</script>
+</body>
+</html>

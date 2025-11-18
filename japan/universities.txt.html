@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discover Japan – Top Universities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #d9272e;
+      --dark: #1f1f1f;
+      --light: #f7f7f7;
+      --gray: #4c4c4c;
+      --card-bg: #ffffff;
+      --muted: #6a6a6a;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, rgba(217,39,46,0.12), transparent 55%), var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* HEADER / NAV */
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      z-index: 20;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 5%;
+      gap: 1rem;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--gray);
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s, border-color 0.25s;
+      padding-bottom: 0.2rem;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover,
+    nav a.active-link {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--red);
+      background: transparent;
+      color: var(--red);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--red);
+      color: white;
+      box-shadow: 0 6px 16px rgba(217,39,46,0.3);
+    }
+
+    /* LAYOUT */
+
+    main {
+      padding: 6.5rem 5% 3.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, rgba(217,39,46,0.12), rgba(0,0,0,0.02));
+      border-radius: 22px;
+      padding: 2.2rem 2.4rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.07);
+      margin-bottom: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217,39,46,0.28), transparent 65%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .page-eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .page-header h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.1rem, 3.2vw, 2.6rem);
+      color: var(--dark);
+    }
+
+    .page-subtitle {
+      margin: 0;
+      max-width: 720px;
+      color: var(--gray);
+      font-size: 0.98rem;
+    }
+
+    .tag-row {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(217,39,46,0.2);
+      color: var(--gray);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    /* UNIVERSITY LIST */
+
+    section#universities-block {
+      margin-top: 0;
+    }
+
+    .uni-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.7rem;
+      margin-top: 1.7rem;
+    }
+
+    .uni-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 1.6rem 1.6rem 1.7rem;
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr);
+      gap: 1.6rem;
+      overflow: hidden;
+      transform: translateY(14px);
+      opacity: 0;
+      transition: transform 0.45s ease, opacity 0.45s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .uni-card::before {
+      content: attr(data-rank);
+      position: absolute;
+      left: 16px;
+      top: 10px;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: rgba(0,0,0,0.04);
+      pointer-events: none;
+    }
+
+    .uni-card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .uni-card:hover {
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.14);
+      border-color: rgba(217, 39, 46, 0.2);
+      background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(247,247,247,0.98));
+    }
+
+    .uni-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .uni-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .uni-location {
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .uni-summary {
+      font-size: 0.92rem;
+      color: var(--gray);
+      margin: 0.3rem 0 0.2rem;
+    }
+
+    .uni-tags-soft {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.1rem;
+    }
+
+    .soft-tag {
+      font-size: 0.72rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(217,39,46,0.08);
+      color: var(--gray);
+    }
+
+    /* IMAGE AREA */
+
+    .uni-image-wrapper {
+      margin-top: 0.3rem;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+      background: #111;
+      isolation: isolate;
+    }
+
+    .uni-image-frame {
+      position: relative;
+      padding-top: 60%;
+    }
+
+    .uni-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease, transform 0.9s ease;
+    }
+
+    .uni-image-day {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .uni-image-night {
+      opacity: 0;
+      transform: scale(1.07);
+    }
+
+    .uni-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.6) 100%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .uni-image-caption {
+      position: absolute;
+      bottom: 0.8rem;
+      left: 0.9rem;
+      right: 0.9rem;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    .uni-details {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+
+    .detail-block {
+      background: rgba(0, 0, 0, 0.015);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: background 0.3s ease;
+    }
+
+    .detail-label {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-text {
+      margin: 0;
+      color: inherit;
+      font-size: 0.94rem;
+    }
+
+    /* ADMISSION SECTIONS */
+
+    .ad-section {
+      margin-bottom: 0.65rem;
+    }
+
+    .ad-section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .ad-list {
+      margin: 0.15rem 0 0.1rem 1.1rem;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    .ad-list li {
+      margin-bottom: 0.15rem;
+    }
+
+    /* ADMISSION COLLAPSE */
+
+    .admission-block {
+      position: relative;
+    }
+
+    .admission-content {
+      overflow: hidden;
+      transition: max-height 0.45s ease;
+      max-height: 7rem;
+      position: relative;
+    }
+
+    .admission-content::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 2.4rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--card-bg) 90%);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .admission-block.expanded .admission-content {
+      max-height: 1000px;
+    }
+
+    .admission-block.expanded .admission-content::after {
+      opacity: 0;
+    }
+
+    .admission-toggle {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .admission-toggle:hover {
+      text-decoration: underline;
+    }
+
+    /* LANGUAGE SELECTOR */
+
+    #language-selector {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      z-index: 9999;
+      font-family: Poppins, sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    #language-selector label {
+      font-weight: 600;
+    }
+
+    #langSelect {
+      border: none;
+      font-size: 14px;
+      background: transparent;
+      outline: none;
+      margin-left: 2px;
+      cursor: pointer;
+    }
+
+    /* FOOTER & BACK TO TOP */
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 5%;
+      background: var(--dark);
+      color: white;
+      margin-top: 3rem;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(217,39,46,0.35);
+      display: none;
+      z-index: 30;
+    }
+
+    /* DARK MODE */
+
+    body.dark-mode {
+      background: radial-gradient(circle at top, rgba(217,39,46,0.2), #050509);
+      color: #f5f5f5;
+    }
+
+    body.dark-mode header {
+      background: rgba(8, 8, 10, 0.96);
+      box-shadow: 0 2px 18px rgba(0,0,0,0.8);
+    }
+
+    body.dark-mode nav a {
+      color: #dcdcdc;
+    }
+
+    body.dark-mode nav a.active-link,
+    body.dark-mode nav a:hover {
+      color: #ff7075;
+      border-color: #ff7075;
+    }
+
+    body.dark-mode .theme-toggle {
+      border-color: #ff7075;
+      color: #ff7075;
+      background: rgba(10,10,12,0.9);
+    }
+
+    body.dark-mode .theme-toggle:hover {
+      background: #ff7075;
+      color: #050509;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+    }
+
+    body.dark-mode .page-header {
+      background: linear-gradient(135deg, rgba(217,39,46,0.32), rgba(5,5,9,0.96));
+      box-shadow: 0 24px 60px rgba(0,0,0,0.9);
+    }
+
+    body.dark-mode .page-header h1 {
+      color: #ffffff;
+    }
+
+    body.dark-mode .page-subtitle {
+      color: #d0d0d0;
+    }
+
+    body.dark-mode .pill {
+      background: rgba(8,8,10,0.9);
+      border-color: rgba(255,255,255,0.12);
+      color: #e6e6e6;
+    }
+
+    body.dark-mode .pill-dot {
+      background: #ff7075;
+    }
+
+    body.dark-mode .uni-card {
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.04), rgba(8,8,12,0.98));
+      border-color: rgba(255,255,255,0.04);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.9);
+    }
+
+    body.dark-mode .uni-card:hover {
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.09), rgba(8,8,12,0.98));
+      border-color: rgba(255,112,117,0.7);
+    }
+
+    body.dark-mode .uni-location {
+      color: #b8b8b8;
+    }
+
+    body.dark-mode .uni-summary {
+      color: #d0d0d0;
+    }
+
+    body.dark-mode .soft-tag {
+      background: rgba(217,39,46,0.25);
+      color: #f3f3f3;
+    }
+
+    body.dark-mode .detail-block {
+      background: rgba(255,255,255,0.04);
+    }
+
+    body.dark-mode .detail-label {
+      color: #b8b8b8;
+    }
+
+    body.dark-mode .detail-text {
+      color: #f2f2f2;
+    }
+
+    body.dark-mode .ad-section-title {
+      color: #ff9b9e;
+    }
+
+    /* Dark image swap */
+
+    body.dark-mode .uni-image-day {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    body.dark-mode .uni-image-night {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    body.dark-mode .uni-image-overlay {
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.72) 100%);
+    }
+
+    body.dark-mode .admission-content::after {
+      background: linear-gradient(180deg, rgba(5,5,9,0) 0%, rgba(8,8,12,0.98) 90%);
+    }
+
+    body.dark-mode footer {
+      background: #050506;
+    }
+
+    body.dark-mode #language-selector {
+      background: #0b0b10;
+      border-color: #333;
+      color: #f5f5f5;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.8);
+    }
+
+    body.dark-mode #langSelect {
+      color: #f5f5f5;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .uni-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        align-items: flex-start;
+      }
+
+      .page-header {
+        padding: 1.8rem 1.6rem;
+      }
+
+      .uni-card {
+        padding: 1.4rem 1.2rem 1.5rem;
+      }
+
+      .uni-card::before {
+        font-size: 2.1rem;
+        left: 12px;
+        top: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav .logo {
+        font-size: 0.9rem;
+      }
+
+      nav a {
+        font-size: 0.85rem;
+      }
+
+      .theme-toggle {
+        font-size: 0.8rem;
+      }
+
+      #language-selector {
+        bottom: 80px;
+        right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Discover Japan</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="language.html">Language</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="technology.html">Tech</a></li>
+        <li><a href="travel.html">Travel Tips</a></li>
+        <li><a class="active-link" href="universities.html">Universities</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span id="themeIcon">🌙</span>
+          <span>Theme</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-header">
+      <p class="page-eyebrow">Study in Japan</p>
+      <h1>Top 10 Universities for Global Students</h1>
+      <p class="page-subtitle">
+        Explore Japan’s most respected universities with day & night campus visuals and practical admission guidance so clear that you rarely need another tab.
+      </p>
+      <div class="tag-row">
+        <span class="pill"><span class="pill-dot"></span>Day ↔ Night campus views</span>
+        <span class="pill"><span class="pill-dot"></span>English & Japanese tracks</span>
+        <span class="pill"><span class="pill-dot"></span>Actionable admission tips</span>
+      </div>
+    </header>
+
+    <section id="universities-block" aria-label="Top universities in Japan">
+      <div class="uni-list">
+
+        <!-- 01 UTOKYO -->
+        <article class="uni-card" data-rank="#01">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>The University of Tokyo (UTokyo)</h3>
+              <p class="uni-location">Tokyo · National public research university</p>
+            </div>
+            <p class="uni-summary">
+              Japan’s flagship institution, known for its breadth across science, engineering, social sciences, and humanities, and a campus network woven into central Tokyo.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Global reputation</span>
+              <span class="soft-tag">High-impact research</span>
+              <span class="soft-tag">Urban campus</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1524635962361-d7f8ae9c79b1?auto=format&fit=crop&w=1200&q=80" alt="Daytime view of the University of Tokyo area with trees, paths and academic buildings" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80" alt="Nighttime skyline of Tokyo with bright lights around the university district" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Todai campus energy from sunrise to neon nights</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    UTokyo is best for students who want to tackle global-scale problems with very strong academics, a research mindset, and comfort in highly competitive environments.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>Completion of 12 years of schooling or equivalent.</li>
+                    <li>Competitive EJU scores with high math/science sections (often high 300s+ overall for strong applicants).</li>
+                    <li>JLPT N1 (or very strong N2) typically expected for fully Japanese-taught programs.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught, e.g. PEAK)</div>
+                  <ul class="ad-list">
+                    <li>Strong academics: IB (around 36+), A-levels with A/A* in key subjects, or high SAT/ACT performance.</li>
+                    <li>English proficiency: many admitted students have TOEFL iBT ~95+ or IELTS 7.0+, though exact thresholds vary by year.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Relevant bachelor’s degree with a strong GPA and clear research focus.</li>
+                    <li>Research proposal and, in many labs, contact with a prospective supervisor before applying.</li>
+                    <li>Some programs may value or request GRE scores, especially in science and engineering fields.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    UTokyo values evidence of high-level problem solving and initiative: science Olympiads, serious coding or robotics projects, published papers or conference posters, policy or social-impact fellowships, and strong recommendation letters that highlight curiosity, teamwork, and resilience in demanding settings. Any experience connecting your work to Japan or international collaboration is a plus.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 KYOTO -->
+        <article class="uni-card" data-rank="#02">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Kyoto University</h3>
+              <p class="uni-location">Kyoto · National research university</p>
+            </div>
+            <p class="uni-summary">
+              A historic yet forward-looking university famous for its “freedom of academic spirit”, Nobel laureates, and relaxed campus atmosphere among temples and shrines.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Nobel legacy</span>
+              <span class="soft-tag">Historic city</span>
+              <span class="soft-tag">Deep research culture</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Daytime scene of Kyoto with traditional temple roofs and autumn trees" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80" alt="Nighttime view of Kyoto streets glowing with lanterns and warm lights" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Historic Kyoto calm meets late-night research sparks</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Kyoto University suits independent thinkers who enjoy exploring ideas deeply, often in a slower-paced city rich with culture and nature.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>12 years of education or equivalent high-school completion.</li>
+                    <li>Strong EJU scores, especially in mathematics and science for STEM majors.</li>
+                    <li>JLPT N2–N1 is typically needed to follow lectures, seminars, and academic writing in Japanese.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught)</div>
+                  <ul class="ad-list">
+                    <li>Solid academic history: strong grades in relevant subjects (e.g., science, humanities, or economics).</li>
+                    <li>International curricula (IB/A-Levels) or national exams with high scores.</li>
+                    <li>English: many programs look for TOEFL iBT around 90+ or IELTS 6.5+, but requirements vary by faculty and year.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in a related field, often with thesis or research project experience.</li>
+                    <li>Research plan that aligns with a laboratory’s focus and a professor willing to supervise.</li>
+                    <li>Some science programs may request GRE, though this depends on the department.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Kyoto appreciates intellectual curiosity: fieldwork, environmental projects, philosophical writing, cultural or anthropological studies, and lab internships all help. Recommendation letters that emphasize original thinking, patience in long-term research, and the ability to collaborate with people from different backgrounds strongly support your application.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 OSAKA -->
+        <article class="uni-card" data-rank="#03">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Osaka University</h3>
+              <p class="uni-location">Osaka (Toyonaka · Suita · Minoh) · National research university</p>
+            </div>
+            <p class="uni-summary">
+              A comprehensive university with strengths in medicine, engineering, and science, embedded in the lively Kansai region’s big-city energy.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Medical hub</span>
+              <span class="soft-tag">Kansai lifestyle</span>
+              <span class="soft-tag">Industry links</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1485783520685-3cda6b23c87e?auto=format&fit=crop&w=1200&q=80" alt="Daytime skyline of Osaka city with modern architecture" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1526481280695-3c687fd543c0?auto=format&fit=crop&w=1200&q=80" alt="Nighttime view of Osaka Dotonbori canals with neon signs" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Osaka’s urban pulse from lectures to neon alleys</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Osaka University fits students who enjoy applied science and medicine, a social campus vibe, and life in a large, friendly city.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>Completion of 12-year schooling or equivalent qualification.</li>
+                    <li>Competitive EJU scores, especially math and science; strong applicants often score in upper ranges.</li>
+                    <li>JLPT N2–N1 needed to keep up with lectures, labs, and clinical content in Japanese.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught)</div>
+                  <ul class="ad-list">
+                    <li>Good high-school GPA with solid science preparation.</li>
+                    <li>IB, A-Levels, or national exams in math/physics/chemistry at a strong level.</li>
+                    <li>TOEFL iBT often around 85–95 or IELTS ~6.5 for competitive candidates in global science programs.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in a relevant field (medicine, engineering, science, humanities, etc.).</li>
+                    <li>Research proposal and communication with a potential supervisor are highly recommended.</li>
+                    <li>Some programs may ask for GRE/GMAT, especially in international or business-oriented tracks.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Co-op placements, engineering prototypes, medical volunteering, hackathon prizes, design portfolios, or bilingual community leadership show Osaka University that you can apply theory in real contexts. Letters that highlight teamwork, curiosity, and balance between academics and practical experience are particularly persuasive.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 TOHOKU -->
+        <article class="uni-card" data-rank="#04">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Tohoku University</h3>
+              <p class="uni-location">Sendai · National research university</p>
+            </div>
+            <p class="uni-summary">
+              A pioneer in openness to international students, with top performance in materials science, physics, and engineering in a student-friendly city.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Materials science</span>
+              <span class="soft-tag">Student city</span>
+              <span class="soft-tag">Open research</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=80" alt="Daytime park scene in Sendai with greenery and modern buildings" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1200&q=80" alt="Night view of Sendai city streets illuminated with lights" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Sendai: science-friendly city from dusk to dawn</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Tohoku University attracts students who value open research culture, strong STEM training, and a more relaxed, regional city environment.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>12 years of schooling or equivalent high-school completion.</li>
+                    <li>EJU scores with solid performance in math and science; strong candidates sit in the upper score ranges.</li>
+                    <li>JLPT N2 or higher for lectures, reports, and lab communication in Japanese.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught)</div>
+                  <ul class="ad-list">
+                    <li>Strong STEM background (e.g. IB HL Math/Physics, A-Levels, or equivalent).</li>
+                    <li>SAT/ACT or similar standardized tests can support the application for some programs.</li>
+                    <li>English: many programs look for TOEFL iBT 85+ or IELTS 6.5+ for competitive students.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Relevant bachelor’s degree and, ideally, prior research or thesis experience.</li>
+                    <li>A research plan that aligns with Tohoku’s strengths (materials science, disaster resilience, engineering, etc.).</li>
+                    <li>In some cases, GRE scores may strengthen applications to highly technical labs.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Materials experiments, earthquake or disaster-resilience projects, environmental fieldwork, robotics clubs, and community STEM outreach match Tohoku’s mission. Recommendations that highlight persistence, comfort in a quieter city, and commitment to long-term lab work are especially valued.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 TOKYO TECH -->
+        <article class="uni-card" data-rank="#05">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Tokyo Institute of Technology (Tokyo Tech)</h3>
+              <p class="uni-location">Tokyo · National STEM-focused university</p>
+            </div>
+            <p class="uni-summary">
+              A premier STEM university devoted to engineering, technology, and natural sciences, ideal for students who enjoy rigorous technical work.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Hardcore STEM</span>
+              <span class="soft-tag">Elite labs</span>
+              <span class="soft-tag">Tech careers</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80" alt="Daytime modern buildings in Tokyo with futuristic design" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=80" alt="Nighttime Tokyo skyline with bright technology district lights" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Tokyo Tech’s labs glow through the night</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Tokyo Tech is ideal for students who love math-heavy problem solving, engineering projects, and spending long hours in labs or at a computer.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>12-year education completion or equivalent.</li>
+                    <li>Very strong EJU math and science scores; competition for STEM spots is intense.</li>
+                    <li>JLPT N2–N1 to follow detailed technical lectures and documentation in Japanese.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught, e.g. GSEP)</div>
+                  <ul class="ad-list">
+                    <li>High-level math background (IB HL Math, A-Level Mathematics/Further Math, or similar).</li>
+                    <li>Strong standardized test performance (e.g. SAT Math) where applicable.</li>
+                    <li>English: many students have TOEFL iBT 90–100 or IELTS 6.5+, though this varies.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in engineering, physics, computer science, or related fields.</li>
+                    <li>Research proposal plus evidence of prior projects, such as theses or lab work.</li>
+                    <li>GRE (especially Quantitative) can be a useful extra signal for some programs.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Hands-on projects matter: robotics, embedded systems, software libraries on GitHub, machine-learning experiments, electronics builds, or clean-energy prototypes. Competition results (coding contests, math Olympiads) and references that highlight perseverance and ability to learn from failed experiments fit well with Tokyo Tech’s culture.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 NAGOYA -->
+        <article class="uni-card" data-rank="#06">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Nagoya University</h3>
+              <p class="uni-location">Nagoya · National research university</p>
+            </div>
+            <p class="uni-summary">
+              A research powerhouse in Japan’s industrial heartland, well known for physics, chemistry, and close ties with manufacturing and automotive sectors.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Industrial hub</span>
+              <span class="soft-tag">Nobel science</span>
+              <span class="soft-tag">G30 programs</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1526481280695-3c469a660f31?auto=format&fit=crop&w=1200&q=80" alt="Daytime photo of Nagoya Castle with green trees and blue sky" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1602810318383-5d1e8ab50f49?auto=format&fit=crop&w=1200&q=80" alt="Nighttime streets of Nagoya with illuminated buildings" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Industrial heartland shining day and night</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Nagoya University attracts students who like combining theory with real-world industry, especially in engineering, physics, chemistry, and automotive-related fields.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>12-year schooling or equivalent qualification.</li>
+                    <li>Strong EJU scores, particularly in science and mathematics for STEM departments.</li>
+                    <li>JLPT N2 or above for full participation in Japanese-taught lectures and labs.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught, Global 30)</div>
+                  <ul class="ad-list">
+                    <li>IB/A-Level curricula or strong national high school results in relevant subjects.</li>
+                    <li>Evidence of quantitative strength such as good math/science grades or standardized tests.</li>
+                    <li>TOEFL iBT often around 85–95 or IELTS about 6.5 as common competitive ranges.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in a related field and clear research direction.</li>
+                    <li>Contact with potential supervisors and submission of a focused research plan.</li>
+                    <li>GRE may be helpful for some advanced science and engineering tracks.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Projects linked to industry—such as work with automotive parts, robotics, materials labs, or data analysis for manufacturing—fit Nagoya’s character. Internships, participation in startup accelerators, and recommendations that mention collaboration with companies or practical problem-solving can make your application more compelling.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 HOKKAIDO -->
+        <article class="uni-card" data-rank="#07">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Hokkaido University</h3>
+              <p class="uni-location">Sapporo · National public research university</p>
+            </div>
+            <p class="uni-summary">
+              A spacious green (and often snowy) campus with strengths in agriculture, environmental science, and engineering, offering a relaxed northern lifestyle.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Nature-rich</span>
+              <span class="soft-tag">Agriculture</span>
+              <span class="soft-tag">Four seasons</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1422060211308-1e560c016eba?auto=format&fit=crop&w=1200&q=80" alt="Daytime winter scene in Sapporo with snow-covered trees and buildings" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=1200&q=80" alt="Nighttime Sapporo city lights reflecting on snowy streets" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Northern campus charm through four seasons</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Hokkaido University is ideal for students who appreciate nature, environmental topics, and a campus with space to breathe, plus the experience of real winters.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>12-year education completion or equivalent.</li>
+                    <li>EJU scores in natural science and mathematics at a competitive level.</li>
+                    <li>JLPT N2 or better to keep up with Japanese-language classes and assignments.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught)</div>
+                  <ul class="ad-list">
+                    <li>Good high-school grades, especially in subjects aligned with the chosen major.</li>
+                    <li>International or national exam results that show consistent academic ability.</li>
+                    <li>English benchmarks often around TOEFL iBT 80–90 or IELTS 6.0–6.5 for competitive applicants.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in a related field (e.g. agriculture, environmental science, engineering).</li>
+                    <li>Research interests that match faculty expertise; contacting supervisors is recommended.</li>
+                    <li>Some engineering or science labs may appreciate GRE scores, though they are not always mandatory.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Sustainability projects, agricultural internships, climate or Arctic studies, veterinary volunteering, outdoor club leadership, and international exchange experiences all align with Hokkaido’s profile. Recommendation letters that highlight resilience, teamwork, and enjoyment of fieldwork or long-term projects in varied weather conditions are especially convincing.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 KYUSHU -->
+        <article class="uni-card" data-rank="#08">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Kyushu University</h3>
+              <p class="uni-location">Fukuoka · National public research university</p>
+            </div>
+            <p class="uni-summary">
+              A major university in southern Japan with strengths in engineering, energy, and medical sciences, based in a warm coastal city.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Warm climate</span>
+              <span class="soft-tag">Energy research</span>
+              <span class="soft-tag">Asia gateway</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80&sat=-20" alt="Daytime coastal view of Fukuoka with blue sea and skyline" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1473186505569-9c61870c11f9?auto=format&fit=crop&w=1200&q=80" alt="Nighttime skyline of Fukuoka with glowing seaside buildings" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Seaside labs and warm nights in Fukuoka</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Kyushu University is great for students who like engineering, energy, or medicine and enjoy a warm, coastal lifestyle with strong ties to Asia.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>Completion of 12 years of schooling.</li>
+                    <li>EJU math/science scores at competitive levels for engineering and science faculties.</li>
+                    <li>JLPT N2 required for full Japanese-taught participation.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught)</div>
+                  <ul class="ad-list">
+                    <li>Strong STEM coursework, especially in math and physics for engineering programs.</li>
+                    <li>Standardized tests (e.g. SAT, IB) used to demonstrate quantitative strength.</li>
+                    <li>English: many admitted students have TOEFL iBT around 85–95 or IELTS ~6.5.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in a relevant field such as engineering, energy systems, or life sciences.</li>
+                    <li>Research proposal and evidence of previous lab or project work.</li>
+                    <li>Some interdisciplinary or international programs may request GRE/GMAT scores.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Energy or environmental projects, logistics or port-related internships, biomedical engineering work, and entrepreneurship experience in Asia-Pacific contexts align well with Kyushu’s strengths. Leadership in international clubs and recommendations emphasizing cross-cultural skills and initiative also stand out.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09 KEIO -->
+        <article class="uni-card" data-rank="#09">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Keio University</h3>
+              <p class="uni-location">Tokyo (Minato & other campuses) · Private research university</p>
+            </div>
+            <p class="uni-summary">
+              One of Japan’s oldest private universities, with strong business, economics, law, and medicine programs and deep ties to industry and finance.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Business & finance</span>
+              <span class="soft-tag">Industry network</span>
+              <span class="soft-tag">Urban campuses</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80&sat=-60" alt="Daytime business district in Tokyo with glass towers near Keio campus" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80" alt="Nighttime Tokyo streets with neon signs near Keio University area" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Keio’s business-minded skyline glowing after dark</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Keio suits ambitious, globally minded students interested in business, policy, media, law, or medicine, and who want strong alumni connections in industry.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>12-year education completion with strong high-school grades.</li>
+                    <li>EJU and JLPT N2–N1 scores for international students applying to Japanese-language tracks.</li>
+                    <li>Some faculties may run their own entrance exams or interviews as well.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught: GIGA, PEARL, etc.)</div>
+                  <ul class="ad-list">
+                    <li>IB predicted scores often around 36+ or A-Levels with A/A* results in relevant subjects.</li>
+                    <li>Strong SAT (e.g. 1350+) or ACT (around 28+) can be competitive in many cases.</li>
+                    <li>English benchmarks often near TOEFL iBT 90 or IELTS 6.5, depending on program and year.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in a related area (business, law, policy, medicine, etc.).</li>
+                    <li>For business or management programs, GMAT or GRE may be requested or strongly recommended.</li>
+                    <li>Essays, interviews, and a clear motivation for studying at Keio are important.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Internships at startups or established companies, leadership roles in student government, debate or Model UN, hackathon participation, personal portfolio sites, and bilingual volunteer work all show that you will actively use Keio’s networks. Recommendation letters that highlight initiative, communication skills, and maturity in professional environments are especially powerful.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 WASEDA -->
+        <article class="uni-card" data-rank="#10">
+          <div class="uni-main">
+            <div class="uni-header">
+              <h3>Waseda University</h3>
+              <p class="uni-location">Tokyo (Shinjuku) · Private research university</p>
+            </div>
+            <p class="uni-summary">
+              A highly international private university with English-based programs in political science, social sciences, and business, right next to Shinjuku’s famous city lights.
+            </p>
+            <div class="uni-tags-soft">
+              <span class="soft-tag">Very international</span>
+              <span class="soft-tag">City campus</span>
+              <span class="soft-tag">Active student life</span>
+            </div>
+            <div class="uni-image-wrapper">
+              <div class="uni-image-frame">
+                <img class="uni-image uni-image-day" src="https://images.unsplash.com/photo-1478358161113-b0e11994a36b?auto=format&fit=crop&w=1200&q=80" alt="Daytime view of Shinjuku skyline near Waseda University" />
+                <img class="uni-image uni-image-night" src="https://images.unsplash.com/photo-1517170654936-632c354e0b09?auto=format&fit=crop&w=1200&q=80" alt="Nighttime Shinjuku streets packed with neon lights around Waseda area" />
+                <div class="uni-image-overlay"></div>
+                <div class="uni-image-caption">Waseda’s global campus in Shinjuku’s glow</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uni-details">
+            <div class="detail-block admission-block">
+              <div class="detail-label">Admission snapshot</div>
+              <div class="admission-content">
+                <div class="ad-section">
+                  <div class="ad-section-title">Who thrives here</div>
+                  <p class="detail-text">
+                    Waseda is perfect for outgoing, internationally minded students who enjoy debate, social issues, and a buzzing campus life in the middle of Tokyo.
+                  </p>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (Japanese-taught)</div>
+                  <ul class="ad-list">
+                    <li>Strong domestic or international high school records.</li>
+                    <li>EJU and JLPT N2–N1 scores are commonly used for international applicants to Japanese-medium faculties.</li>
+                    <li>Some faculties use additional entrance exams, essays, or interviews.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Undergraduate (English-taught: SILS, SPS, business, etc.)</div>
+                  <ul class="ad-list">
+                    <li>Good GPA and rigorous subject mix (e.g. humanities, social sciences, math/economics where relevant).</li>
+                    <li>IB/A-Level/SAT/ACT scores; many admitted students have TOEFL iBT near 90 or IELTS 6.5.</li>
+                    <li>Essays and interviews often look for global awareness and critical thinking.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">Graduate entry</div>
+                  <ul class="ad-list">
+                    <li>Bachelor’s degree in a related area (politics, business, media, etc.).</li>
+                    <li>Some programs request GRE or GMAT, along with research or study plans.</li>
+                    <li>Interviews and written statements help assess fit with the chosen graduate school.</li>
+                  </ul>
+                </div>
+                <div class="ad-section">
+                  <div class="ad-section-title">What strengthens your CV</div>
+                  <p class="detail-text">
+                    Model UN, debate teams, NGO volunteering, journalism or media projects, startup experience, and organizing cross-cultural events all match Waseda’s energetic culture. Recommendations that emphasize leadership, teamwork, and genuine interest in social and global issues can significantly boost your chances.
+                  </p>
+                </div>
+              </div>
+              <button class="admission-toggle" type="button" aria-expanded="false">Read more…</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 🌍 LANGUAGE SWITCHER (Sabit, sağ alt) -->
+  <div id="language-selector">
+    <label for="langSelect">🌍 Language:</label>
+    <select id="langSelect">
+      <option value="auto">Original</option>
+      <option value="en">English</option>
+      <option value="tr">Türkçe</option>
+      <option value="es">Español</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="ru">Русский</option>
+      <option value="ar">العربية</option>
+      <option value="ja">日本語</option>
+      <option value="zh-CN">中文 (简体)</option>
+      <option value="hi">हिन्दी</option>
+      <option value="pt">Português</option>
+      <option value="it">Italiano</option>
+      <option value="nl">Nederlands</option>
+      <option value="pl">Polski</option>
+      <option value="sv">Svenska</option>
+      <option value="ko">한국어</option>
+    </select>
+  </div>
+
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <footer>
+    <p>© 2025 Discover Japan Study Guide | info@discoverjapan.example</p>
+  </footer>
+
+<script>
+  (function () {
+    // === TEMA (LIGHT/DARK) ===
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function applyStoredTheme() {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark') {
+        document.body.classList.add('dark-mode');
+        if (themeIcon) themeIcon.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark-mode');
+        if (themeIcon) themeIcon.textContent = '🌙';
+      }
+    }
+
+    applyStoredTheme();
+
+    themeToggle?.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // === BACK TO TOP ===
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+      window.addEventListener('scroll', () => {
+        backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
+      });
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // === CARD SCROLL ANİMASYONU ===
+    const cards = document.querySelectorAll('.uni-card');
+    if ('IntersectionObserver' in window && cards.length) {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      cards.forEach(card => observer.observe(card));
+    } else {
+      cards.forEach(card => card.classList.add('in-view'));
+    }
+
+    // === GİRİŞ METİNLERİNİ AÇ/KAPA ===
+    const admissionBlocks = document.querySelectorAll('.admission-block');
+    admissionBlocks.forEach(block => {
+      const toggle = block.querySelector('.admission-toggle');
+      const content = block.querySelector('.admission-content');
+      if (!toggle || !content) return;
+
+      toggle.addEventListener('click', () => {
+        const expanded = block.classList.toggle('expanded');
+        toggle.textContent = expanded ? 'Show less' : 'Read more…';
+        toggle.setAttribute('aria-expanded', expanded.toString());
+      });
+    });
+
+    // === 🌍 EVRENSEL METİN ÇEVİRİCİ (HATA DÜZELTİLMİŞ) ===
+    const langSelect = document.getElementById('langSelect');
+    const textNodes = [];
+    const originalTexts = [];
+    let isCollecting = false;
+    let isTranslating = false;
+    let currentLang = 'auto';
+
+    function shouldSkipNode(node) {
+      if (!node.parentElement) return false;
+      const tag = node.parentElement.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE') return true;
+      // Dil menüsünü çevirmek istemiyorsan burası önemli:
+      if (node.parentElement.closest('#language-selector')) return true;
+      return false;
+    }
+
+    function collectTextNodes() {
+      if (isCollecting) return;
+      isCollecting = true;
+      const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT,
+        null,
+        false
+      );
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.nodeValue) continue;
+        const trimmed = node.nodeValue.trim();
+        if (trimmed.length <= 1) continue;
+        if (shouldSkipNode(node)) continue;
+        textNodes.push(node);
+        originalTexts.push(node.nodeValue);
+      }
+    }
+
+    async function translateSingleText(text, targetLang) {
+      const url =
+        'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' +
+        encodeURIComponent(targetLang) +
+        '&dt=t&q=' +
+        encodeURIComponent(text);
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        // data[0][0][0] -> ilk çeviri sonucu
+        return data[0][0][0];
+      } catch (e) {
+        console.error('Translation error for text:', text, e);
+        return text; // hata olursa orijinali bırak
+      }
+    }
+
+    async function applyTranslation(targetLang) {
+      if (!textNodes.length) collectTextNodes();
+      if (isTranslating) return;
+      isTranslating = true;
+      currentLang = targetLang;
+
+      // Orijinale dön
+      if (targetLang === 'auto') {
+        textNodes.forEach((node, i) => {
+          node.nodeValue = originalTexts[i];
+        });
+        isTranslating = false;
+        return;
+      }
+
+      // Her text node için TEK TEK çeviri (hata yok, ama biraz yavaş olabilir)
+      for (let i = 0; i < textNodes.length; i++) {
+        // Arada kullanıcı dili değiştirirse eski çeviri döngüsünü durdur
+        if (currentLang !== targetLang) break;
+
+        const original = originalTexts[i];
+        const translated = await translateSingleText(original, targetLang);
+        textNodes[i].nodeValue = translated;
+      }
+
+      isTranslating = false;
+    }
+
+    if (langSelect) {
+      collectTextNodes();
+      langSelect.addEventListener('change', () => {
+        applyTranslation(langSelect.value);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
